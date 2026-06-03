@@ -1,0 +1,57 @@
+# ── Environment & secrets ─────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ── Python ────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.log
+
+# ── Node / Frontend ───────────────────────────
+node_modules/
+dist/
+.vite/
+*.local
+frontend/dist/
+
+# ── OS ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ───────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ── Docker ────────────────────────────────────
+*.pid
+
+# ── Reports / uploads ─────────────────────────
+/tmp/
+reports/
+
+# ── MongoDB / Redis local data ────────────────
+data/db/
+dump/

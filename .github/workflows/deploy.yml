@@ -1,0 +1,45 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    needs: []  # Add CI job name here when wired up
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Railway / Render
+        # Customize for your cloud provider
+        run: |
+          echo "Deploying Life Dashboard OS to production..."
+          # Railway: railway up
+          # Render: curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
+          # AWS ECS: aws ecs update-service --cluster prod --service life-dashboard --force-new-deployment
+
+      - name: Run database migrations
+        run: |
+          echo "Running Alembic migrations..."
+          # docker exec backend alembic upgrade head
+
+      - name: Health check
+        run: |
+          echo "Checking deployment health..."
+          # curl --fail https://yourdomain.com/health
+
+      - name: Notify on success
+        if: success()
+        run: echo "Deployment successful!"
+
+      - name: Rollback on failure
+        if: failure()
+        run: echo "Deployment failed. Triggering rollback..."
